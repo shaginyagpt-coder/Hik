@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>Пациент Ноль</title>
-<meta name="claude:search" content="Мобильная игра про зомби наоборот: вы вирус и ведёте орду пальцем. Заражайте бегущих людей, избегайте стреляющих солдат, жертвуйте зомби ради взрыва. Есть шесть нарисованных скинов зомби: классик, токсик, вампир, скелет, тыква и киборг. Тёмный стиль, вид сверху.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0c">
 <style>
 :root{--bg:#0b0f0c;--fg:#e8f5e8;--ac:#7CFF5B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f0c;--fg:#e8f5e8;--ac:#7CFF5B}}
 :root[data-theme="dark"]{--bg:#0b0f0c;--fg:#e8f5e8;--ac:#7CFF5B}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{height:100%;margin:0;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,sans-serif;position:relative}
+body{height:100%;margin:0;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,sans-serif;position:relative}
 #c{position:absolute;left:0;top:0;display:block}
 button{font:inherit;border:0;cursor:pointer;color:inherit}
 #hud{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));display:none;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;pointer-events:none;z-index:2}
@@ -37,7 +37,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}
 <div id="shop"><div id="sp"><div id="st"><button id="t0" class="on">🪙 За монеты</button><button id="t1">💎 За деньги</button></div><div id="co"></div><div id="sl"></div><div id="pd"></div><button id="sx">Закрыть</button></div></div>
 <div id="ov"><h1 id="tt">ПАЦИЕНТ НОЛЬ</h1><p id="sub"></p>
 <div id="rl"><div>👆 Ведите палец, орда идёт за ним</div><div>🧟 Зомби сами бросаются на людей рядом</div><div>🔫 Солдаты стреляют, толпа рвёт их в упор</div><div>💥 Взрыв жертвует часть орды и заражает всех вокруг пальца</div></div>
-<div id="lvs"><button id="lm">◀</button><span id="lv"></span><button id="lp">▶</button></div><div id="wn"></div><div id="wds" style="display:none"></div><div id="sks"></div><div id="sn"></div><button id="ex">В главное меню</button><button id="shb">🛒 Магазин</button><button id="go">Начать</button></div>
+<div id="lvs"><button id="lm">◀</button><span id="lv"></span><button id="lp">▶</button></div><div id="wn"></div><div id="wds" style="display:none"></div><div id="sks"></div><div id="sn"></div><button id="ex">В главное меню</button><button id="rv" style="display:none;background:linear-gradient(#ffb347,#e67e22);color:#2a1600;border-radius:14px;font-weight:800;font-size:15px;padding:11px 24px;box-shadow:0 4px 16px rgba(255,179,71,.35)">🎬 Второй шанс (Реклама)</button><button id="shb">🛒 Магазин</button><button id="go">Начать</button></div>
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d'),bl=document.getElementById('bl'),ov=document.getElementById('ov'),tt=document.getElementById('tt'),sub=document.getElementById('sub'),go=document.getElementById('go'),hudE=document.getElementById('hud'),h1=document.getElementById('h1'),h2=document.getElementById('h2'),h3=document.getElementById('h3'),tf=document.getElementById('tf'),rl=document.getElementById('rl'),sks=document.getElementById('sks'),sn=document.getElementById('sn');
 let W=0,H=0,D=1,DT=.016,WD=0,wx=[],fl=0,fln=5,TUR=[],BM=[],L={},s0=0,sh=0,fx=0,FT=[],bn={t:0},bgc,dcc,dc,S='menu',lvl=1,score=0,best=0,SEL=0,Z=[],C=[],M=[],B=[],P=[],walls=[],bait={x:0,y:0},cd=0,tl=0,tot=1,ring=null,down=false;
@@ -60,23 +60,23 @@ const pz=document.getElementById('pz'),ib=document.getElementById('ib'),i1=docum
 const YG=glow('#ffcf5a');
 function los(x1,y1,x2,y2){const n=Math.ceil(Math.hypot(x2-x1,y2-y1)/10);for(let i=1;i<n;i++)if(inW(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n))return false;return true}
 function pause(){if(S!=='play')return;S='pause';down=false;tt.textContent='ПАУЗА';sub.textContent='Орда: '+Z.length+'  ·  Людей: '+(C.length+M.length);rl.style.display='none';go.textContent='Продолжить';ov.classList.add('ps');ov.style.display='flex'}
-function toMenu(){S='menu';Z=[];C=[];M=[];B=[];P=[];TUR=[];BM=[];walls=[];ring=null;ov.classList.remove('ps');tt.textContent='ПАЦИЕНТ НОЛЬ';sub.textContent='Вы — вирус, а люди — еда. Заразите всех до рассвета.';rl.style.display='';go.textContent='Играть';hudE.style.display=bl.style.display=ib.style.display=pz.style.display='none';ov.style.display='flex';lvUp()}
+function toMenu(){S='menu';Z=[];C=[];M=[];B=[];P=[];TUR=[];BM=[];walls=[];ring=null;ov.classList.remove('ps');const rvBtn=document.getElementById('rv');if(rvBtn)rvBtn.style.display='none';tt.textContent='ПАЦИЕНТ НОЛЬ';sub.textContent='Вы — вирус, а люди — еда. Заразите всех до рассвета.';rl.style.display='';go.textContent='Играть';hudE.style.display=bl.style.display=ib.style.display=pz.style.display='none';ov.style.display='flex';lvUp()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function useT(){if(S!=='play'||SV.it.tur<1||TUR.length>=3)return;SV.it.tur--;sv();TUR.push({x:bait.x,y:bait.y,t:12,cd:0,ang:0});beep(200,.15,'square',.06)}
 function useTm(){if(S!=='play'||SV.it.time<1)return;SV.it.time--;tl+=20;tot=Math.max(tot,tl);sv();beep(660,.15,'sine',.06)}
 function useR(){if(S!=='play'||SV.it.rf<1)return;SV.it.rf--;for(let i=0;i<8;i++)Z.push(mk(bait.x+rnd(-14,14),bait.y+rnd(-14,14)));sv();beep(400,.15,'sine',.06)}
 let ST=0,PD=null;
 const IT=[{n:'🗼 Турель',d:'12 с стреляет кислотой по солдатам',p:()=>40,f:()=>SV.it.tur++,ok:()=>1,l:()=>'есть: '+SV.it.tur},{n:'⏳ +20 секунд',d:'добавляет время до рассвета',p:()=>30,f:()=>SV.it.time++,ok:()=>1,l:()=>'есть: '+SV.it.time},{n:'🧟 Подкрепление',d:'+8 зомби у пальца',p:()=>35,f:()=>SV.it.rf++,ok:()=>1,l:()=>'есть: '+SV.it.rf},{n:'💥 Взрыв+',d:'радиус взрыва +15% за уровень',p:()=>[150,300,500][SV.up.bl]||0,f:()=>SV.up.bl++,ok:()=>SV.up.bl<3,l:()=>'ур. '+SV.up.bl+'/3'},{n:'🧬 Крепкий вирус',d:'+2 зомби на старте уровня',p:()=>100*(SV.up.st+1),f:()=>SV.up.st++,ok:()=>SV.up.st<5,l:()=>'ур. '+SV.up.st+'/5'}];
-const RM=[{n:'🎒 Набор выживальщика',d:'10 турелей, 10 × ⏳, 10 × подкреплений',p:'149 ₽',f:()=>{SV.it.tur+=10;SV.it.time+=10;SV.it.rf+=10}},{n:'♻️ Второй шанс ×3',d:'сам сработает при поражении: +12 зомби и +15 с',p:'79 ₽',f:()=>SV.it.rev+=3},{n:'🪙 1500 монет',d:'на турели и улучшения',p:'99 ₽',f:()=>SV.coins+=1500},{n:'🪙 6000 монет',d:'выгодный пакет',p:'299 ₽',f:()=>SV.coins+=6000}];
-function shop(){let h='';const $=id=>document.getElementById(id);if(ST===0)IT.forEach((o,i)=>{const ok=o.ok(),p=o.p();h+='<div class=it><div><b>'+o.n+'</b><small>'+o.d+' · '+o.l()+'</small></div><button data-i='+i+(ok&&SV.coins>=p?'':' disabled')+'>'+(ok?p+' 🪙':'МАКС')+'</button></div>'});else RM.forEach((o,i)=>{h+='<div class=it><div><b>'+o.n+'</b><small>'+o.d+'</small></div><button data-r='+i+'>'+o.p+'</button></div>'});$('sl').innerHTML=h;$('shb').textContent='🛒 Магазин · 🪙 '+SV.coins;$('co').textContent='🪙 '+SV.coins+(ST?'  ·  демо-режим':'');$('t0').classList.toggle('on',ST===0);$('t1').classList.toggle('on',ST===1);$('pd').style.display='none'}
+const RM=[{sku:'pack_survivor',n:'🎒 Набор выживальщика',d:'10 турелей, 10 × ⏳, 10 × подкреплений',p:'149 ₽',f:()=>{SV.it.tur+=10;SV.it.time+=10;SV.it.rf+=10}},{sku:'second_chance_3',n:'♻️ Второй шанс ×3',d:'сам сработает при поражении: +12 зомби и +15 с',p:'79 ₽',f:()=>SV.it.rev+=3},{sku:'coins_1500',n:'🪙 1500 монет',d:'на турели и улучшения',p:'99 ₽',f:()=>SV.coins+=1500},{sku:'coins_6000',n:'🪙 6000 монет',d:'выгодный пакет',p:'299 ₽',f:()=>SV.coins+=6000}];
+function shop(){let h='';const $=id=>document.getElementById(id);if(ST===0){h+='<div class=it><div><b>🎬 Бесплатные монеты</b><small>Посмотреть рекламу · +120 🪙</small></div><button data-ad=coins>+120 🪙</button></div>';IT.forEach((o,i)=>{const ok=o.ok(),p=o.p();h+='<div class=it><div><b>'+o.n+'</b><small>'+o.d+' · '+o.l()+'</small></div><button data-i='+i+(ok&&SV.coins>=p?'':' disabled')+'>'+(ok?p+' 🪙':'МАКС')+'</button></div>'})}else RM.forEach((o,i)=>{h+='<div class=it><div><b>'+o.n+'</b><small>'+o.d+'</small></div><button data-r='+i+'>'+o.p+'</button></div>'});$('sl').innerHTML=h;$('shb').textContent='🛒 Магазин · 🪙 '+SV.coins;$('co').textContent='🪙 '+SV.coins;$('t0').classList.toggle('on',ST===0);$('t1').classList.toggle('on',ST===1);$('pd').style.display='none'}
 function lvUp(){SV.cur=Math.max(1,Math.min(SV.maxL,SV.cur));const nw=wOf(SV.cur);document.getElementById('lv').textContent='УРОВЕНЬ '+SV.cur+'/41 · '+['ЛЁГКО','НОРМА','СЛОЖНО','КОШМАР','АД'][Math.min(4,(SV.cur-1)/10|0)]+(LP(SV.cur).boss?' · 👑 БОСС':'');if(S==='menu'){WD=nw;wpick();mkbg();initWx()}else wn.textContent=WORLDS[nw].n+' — '+WORLDS[nw].d;document.getElementById('shb').textContent='🛒 Магазин · 🪙 '+SV.coins;sv()}
 function wireUI(){const $=id=>document.getElementById(id);
 $('lm').onclick=()=>{SV.cur--;lvUp()};$('lp').onclick=()=>{SV.cur++;lvUp()};
 $('shb').onclick=()=>{$('shop').style.display='flex';shop()};$('sx').onclick=()=>{$('shop').style.display='none'};
 $('t0').onclick=()=>{ST=0;shop()};$('t1').onclick=()=>{ST=1;shop()};
-$('sl').onclick=e=>{const d=e.target.dataset;if(d.i!==undefined){const o=IT[+d.i],p=o.p();if(SV.coins>=p&&o.ok()){SV.coins-=p;o.f();sv();shop();beep(600,.08,'sine',.05)}}else if(d.r!==undefined){PD=RM[+d.r];const q=$('pd');q.style.display='block';q.innerHTML='<b>'+PD.n+' — '+PD.p+'</b><br>Демо-режим: реальная оплата не подключена, товар выдаётся бесплатно.<br><button id=pg>Получить (демо)</button> <button id=pc>Отмена</button>';$('pg').onclick=()=>{PD.f();PD=null;q.style.display='none';sv();shop();beep(800,.12,'sine',.06)};$('pc').onclick=()=>{q.style.display='none'}}};
+$('sl').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const d=btn.dataset;if(d.ad){if(window.AndroidAds&&window.AndroidAds.showRewarded){window.AndroidAds.showRewarded(d.ad)}else{NativeBridge.onAdRewarded(d.ad)}return}if(d.i!==undefined){const o=IT[+d.i],p=o.p();if(SV.coins>=p&&o.ok()){SV.coins-=p;o.f();sv();shop();beep(600,.08,'sine',.05)}}else if(d.r!==undefined){PD=RM[+d.r];if(window.AndroidBilling&&window.AndroidBilling.buy){window.AndroidBilling.buy(PD.sku);return}const q=$('pd');q.style.display='block';q.innerHTML='<b>'+PD.n+' — '+PD.p+'</b><br>Подтвердить покупку?<br><button id=pg>Купить</button> <button id=pc>Отмена</button>';$('pg').onclick=()=>{PD.f();PD=null;q.style.display='none';sv();shop();beep(800,.12,'sine',.06)};$('pc').onclick=()=>{q.style.display='none'}}};
 pz.onclick=pause;document.getElementById('ex').onclick=toMenu;
-i1.onpointerdown=e=>{e.preventDefault();useT()};i2.onpointerdown=e=>{e.preventDefault();useTm()};i3.onpointerdown=e=>{e.preventDefault();useR()}}
+i1.onpointerdown=e=>{e.preventDefault();useT()};i2.onpointerdown=e=>{e.preventDefault();useTm()};i3.onpointerdown=e=>{e.preventDefault();useR()};$('rv').onclick=()=>{if(window.AndroidAds&&window.AndroidAds.showRewarded){window.AndroidAds.showRewarded('revive')}else{NativeBridge.onAdRewarded('revive')}}}
 const wds=document.getElementById('wds'),wn=document.getElementById('wn');
 const FOG=(()=>{const k=mkc(64),q=k.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(200,210,230,.55)');r.addColorStop(1,'rgba(200,210,230,0)');q.fillStyle=r;q.fillRect(0,0,64,64);return k})();
 function bgw(x){const w=WD;x.fillStyle=['','#b5c3d1','#0c1217','#cba56b','#101a14'][w];x.fillRect(0,0,W,H);
@@ -182,10 +182,12 @@ FT=FT.filter(f=>{f.y-=28*dt;return(f.l-=dt)>0});bn.t-=dt;
 P=P.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;return p.l>0});
 if(ring){ring.r+=dt*320;if(ring.r>ring.m)ring=null}
 if(!C.length&&!M.length)end(true);else if(!Z.length||tl<=0){if(SV.it.rev>0){SV.it.rev--;sv();for(let i=0;i<12;i++)Z.push(mk(bait.x+rnd(-14,14),bait.y+rnd(-14,14)));tl=Math.max(tl,0)+15;tot=Math.max(tot,tl);boom(bait.x,bait.y,'#fff',20);beep(880,.3,'sine',.08)}else end(false)}}
+let revUsed=false;
 function end(w){S=w?'win':'lose';if(score>best){best=score;try{localStorage.setItem('pz_best',best)}catch(e){}}
 tt.textContent=w?'ГОРОД ЗАРАЖЁН':(Z.length?'ВЗОШЛО СОЛНЦЕ':'ОРДА УНИЧТОЖЕНА');
 sub.textContent=(w?'Уровень '+lvl+' пройден. Следующий город больше и опаснее.':'Вирус не успел распространиться.')+'\nЗаражений: '+score+'  ·  Рекорд: '+best;
 const gain=w?30+lvl*5+(L.boss?100:0):5+((score-s0)>>1);SV.coins+=gain;if(w){SV.maxL=Math.max(SV.maxL,Math.min(41,lvl+1));SV.cur=lvl<41?lvl+1:1;if(lvl===41)tt.textContent='ВИРУС ПОБЕДИЛ'}sub.textContent+='  ·  🪙 +'+gain;lvUp();
+const rvBtn=document.getElementById('rv');if(rvBtn)rvBtn.style.display=(!w&&!revUsed)?'inline-block':'none';
 rl.style.display='none';go.textContent=w?'Дальше':'Заново';ov.style.display='flex';hudE.style.display=bl.style.display=ib.style.display=pz.style.display='none';ov.classList.remove('ps')}
 // ---------- отрисовка ----------
 function sp(img,x,y,a,s){g.save();g.translate(x,y);g.rotate(a);if(s!==1)g.scale(s,s);g.drawImage(img,-13,-13,26,26);g.restore()}
@@ -214,8 +216,136 @@ cv.addEventListener('pointerdown',e=>{down=true;pm(e);try{cv.setPointerCapture(e
 cv.addEventListener('pointermove',e=>{if(down)pm(e)});
 cv.addEventListener('pointerup',()=>down=false);cv.addEventListener('pointercancel',()=>down=false);
 bl.addEventListener('pointerdown',e=>{e.preventDefault();blast()});
-go.addEventListener('click',()=>{if(S==='pause'){S='play';ov.style.display='none';ov.classList.remove('ps');lt=performance.now();beep(300,.1,'sine');return}if(S==='menu')score=0;lvl=SV.cur;init();S='play';ov.style.display='none';hudE.style.display='grid';bl.style.display='block';ib.style.display=pz.style.display='flex';beep(300,.1,'sine')});
+go.addEventListener('click',()=>{if(S==='pause'){S='play';ov.style.display='none';ov.classList.remove('ps');lt=performance.now();beep(300,.1,'sine');return}if(S==='menu')score=0;revUsed=false;const rvBtn=document.getElementById('rv');if(rvBtn)rvBtn.style.display='none';lvl=SV.cur;init();S='play';ov.style.display='none';hudE.style.display='grid';bl.style.display='block';ib.style.display=pz.style.display='flex';beep(300,.1,'sine')});
 sub.textContent='Вы — вирус, а люди — еда.\nЗаразите всех до рассвета.';
 requestAnimationFrame(loop);
 lvUp();wireUI();
+// ---------- Мост и встроенная реклама/покупки для автономного APK ----------
+window.NativeBridge = {
+  onAdRewarded(type) {
+    if (type === 'coins') {
+      SV.coins += 120;
+      sv();
+      shop();
+      beep(800, .14, 'sine', .07);
+    } else if (type === 'revive' && S === 'lose') {
+      revUsed = true;
+      const rvBtn = document.getElementById('rv');
+      if (rvBtn) rvBtn.style.display = 'none';
+      for (let i = 0; i < 12; i++) Z.push(mk(bait.x + rnd(-14, 14), bait.y + rnd(-14, 14)));
+      tl = 18;
+      tot = Math.max(tot, tl);
+      S = 'play';
+      ov.style.display = 'none';
+      hudE.style.display = 'grid';
+      bl.style.display = 'block';
+      ib.style.display = pz.style.display = 'flex';
+      lt = performance.now();
+      boom(bait.x, bait.y, '#7CFF5B', 20);
+      beep(880, .25, 'sine', .08);
+    }
+  },
+  onPurchaseSuccess(sku) {
+    const map = {
+      'pack_survivor': () => { SV.it.tur += 10; SV.it.time += 10; SV.it.rf += 10; },
+      'second_chance_3': () => { SV.it.rev += 3; },
+      'coins_1500': () => { SV.coins += 1500; },
+      'coins_6000': () => { SV.coins += 6000; }
+    };
+    if (map[sku]) {
+      map[sku]();
+      sv();
+      shop();
+      beep(800, .14, 'sine', .07);
+    }
+  },
+  onBackPressed() {
+    const shEl = document.getElementById('shop');
+    if (shEl && shEl.style.display === 'flex') { shEl.style.display = 'none'; return true; }
+    if (S === 'play') { pause(); return true; }
+    return false;
+  }
+};
+
+window.ApkAds = {
+  _wasPlaying: false,
+  _pauseIfPlaying() {
+    if (S === 'play') {
+      this._wasPlaying = true;
+      pause();
+    } else {
+      this._wasPlaying = false;
+    }
+  },
+  _resumeIfPaused() {
+    if (this._wasPlaying && S === 'pause') {
+      this._wasPlaying = false;
+      S = 'play';
+      ov.style.display = 'none';
+      ov.classList.remove('ps');
+      lt = performance.now();
+    }
+  },
+  showRewarded(type) {
+    this._pauseIfPlaying();
+    const label = type === 'revive' ? 'Второй шанс (+12 зомби и +18 сек)' : 'Награда +120 монет';
+    const existing = document.getElementById('apk_ad_modal');
+    if (existing) existing.remove();
+
+    const box = document.createElement('div');
+    box.id = 'apk_ad_modal';
+    box.setAttribute('style', 'position:fixed;inset:0;width:100vw;height:100vh;background:rgba(4,7,5,.95);z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:#e8f5e8;box-sizing:border-box;touch-action:auto');
+    let sec = 3;
+    box.innerHTML =
+      '<div style="max-width:320px;width:100%;background:#101a13;border:1px solid rgba(124,255,91,.35);border-radius:18px;padding:20px;box-sizing:border-box">' +
+        '<div style="font-size:12px;opacity:.7;margin-bottom:6px">РЕКЛАМА (APK)</div>' +
+        '<div style="font-size:18px;font-weight:800;margin-bottom:10px">' + label + '</div>' +
+        '<div id="apk_ad_tm" style="color:#ffb347;font-weight:700;margin-bottom:14px">Подождите ' + sec + ' сек...</div>' +
+        '<button id="apk_ad_ok" disabled style="width:100%;height:42px;border-radius:12px;background:rgba(255,255,255,.12);color:#e8f5e8;font-weight:800;border:0">Загрузка...</button>' +
+        '<button id="apk_ad_cancel" style="width:100%;height:36px;margin-top:8px;border-radius:10px;background:transparent;color:#9bb0a0;font-size:13px;border:0">Закрыть</button>' +
+      '</div>';
+    (document.body || document.documentElement).appendChild(box);
+
+    const tm = box.querySelector('#apk_ad_tm');
+    const ok = box.querySelector('#apk_ad_ok');
+    const cancel = box.querySelector('#apk_ad_cancel');
+
+    const iv = setInterval(() => {
+      sec--;
+      if (sec > 0) {
+        tm.textContent = 'Подождите ' + sec + ' сек...';
+      } else {
+        clearInterval(iv);
+        tm.textContent = 'Просмотр завершён';
+        ok.disabled = false;
+        ok.style.background = '#7CFF5B';
+        ok.style.color = '#06210a';
+        ok.textContent = 'Получить награду';
+      }
+    }, 1000);
+
+    cancel.onclick = () => {
+      clearInterval(iv);
+      box.remove();
+      this._resumeIfPaused();
+    };
+
+    ok.onclick = () => {
+      clearInterval(iv);
+      box.remove();
+      this._resumeIfPaused();
+      window.NativeBridge.onAdRewarded(type);
+    };
+  }
+};
+
+window.AndroidAds = {
+  _isApkFallback: true,
+  showRewarded(type) {
+    window.ApkAds.showRewarded(type);
+  }
+};
+window.showRewardedAd = (type) => window.ApkAds.showRewarded(type);
+
+window.addEventListener('contextmenu', e => e.preventDefault());
 </script></body></html>
